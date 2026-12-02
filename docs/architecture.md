@@ -47,7 +47,7 @@ flowchart TD
 
 ---
 
-## Why "Helm" & "FlightDeck"? (The Lore)
+## Why "Helm" & "FlightDeck"?
 
 > **helm** (`/hɛlm/`) — *noun:* The tiller, wheel, and steering gear of an expedition vessel or icebreaker; the command post from which navigators steer safely through shifting pack ice and arctic waterways.
 

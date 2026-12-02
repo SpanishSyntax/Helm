@@ -8,7 +8,7 @@
 
 - **Architecture & Design**
   - [System Architecture](architecture.md#system-architecture)
-  - [The Lore: Icebreakers & Helm](architecture.md#why-helm--flightdeck-the-lore)
+  - [The Lore: Icebreakers & Helm](architecture.md#why-helm--flightdeck)
   - [C++20 & Qt 6 QML Engine](architecture.md#c20--qt-6-qml-engine)
   - [GPU Blob Shaders](architecture.md#gpu-blob-shaders)
   - [Hyprland IPC Protocol](architecture.md#hyprland-ipc-protocol)

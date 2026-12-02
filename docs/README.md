@@ -13,7 +13,7 @@ Helm (also invoked as `flightdeck`) provides a high-performance visual cockpit a
 
 ---
 
-## Why "Helm" & "FlightDeck"? (The Lore)
+## Why "Helm" & "FlightDeck"?
 
 > **helm** (`/hɛlm/`) — *noun:* The tiller, wheel, and steering gear of an expedition vessel or icebreaker; the command post from which navigators steer safely through shifting pack ice and arctic waterways.
 
@@ -69,7 +69,7 @@ helm doctor
   - [Quick Start](getting-started.md#quick-start)
 - [Architecture & Design](architecture.md)
   - [System Architecture](architecture.md#system-architecture)
-  - [The Lore: Icebreakers & Helm](architecture.md#why-helm--flightdeck-the-lore)
+  - [The Lore: Icebreakers & Helm](architecture.md#why-helm--flightdeck)
   - [C++20 & Qt 6 QML Engine](architecture.md#c20--qt-6-qml-engine)
   - [GPU Blob Shaders](architecture.md#gpu-blob-shaders)
   - [Hyprland IPC Protocol](architecture.md#hyprland-ipc-protocol)
