@@ -113,9 +113,10 @@ file(GLOB_RECURSE SCHEMA_FILES CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE
     "data/schema/*.json"
     "data/schema/**/*.json"
 )
+list(REMOVE_DUPLICATES SCHEMA_FILES)
 qt_add_resources(flightdeck "schema_resources"
     PREFIX "/schema"
-    BASE_DIR "data/schema"
+    BASE "data/schema"
     FILES ${SCHEMA_FILES}
 )
 
@@ -148,7 +149,7 @@ target_link_libraries(test_autostart PRIVATE
 )
 qt_add_resources(test_autostart "test_schema_resources"
     PREFIX "/schema"
-    BASE_DIR "data/schema"
+    BASE "data/schema"
     FILES ${SCHEMA_FILES}
 )
 
@@ -179,7 +180,7 @@ target_link_libraries(test_phase1 PRIVATE
 )
 qt_add_resources(test_phase1 "test_phase1_schema_resources"
     PREFIX "/schema"
-    BASE_DIR "data/schema"
+    BASE "data/schema"
     FILES ${SCHEMA_FILES}
 )
 
@@ -204,7 +205,7 @@ target_link_libraries(test_hyprpm PRIVATE
 )
 qt_add_resources(test_hyprpm "test_hyprpm_schema_resources"
     PREFIX "/schema"
-    BASE_DIR "data/schema"
+    BASE "data/schema"
     FILES ${SCHEMA_FILES}
 )
 
