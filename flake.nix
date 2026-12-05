@@ -1,5 +1,5 @@
 {
-  description = "FlightDeck (Helm) - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
+  description = "FlightDeck - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -23,7 +23,6 @@
       flightdeck = pkgs.callPackage ./nix {
         inherit (inputs) m3shapes;
       };
-      helm = flightdeck;
       default = flightdeck;
     });
 
@@ -46,6 +45,19 @@
       };
     });
 
+    apps = forAllSystems (pkgs: {
+      default = {
+        type = "app";
+        program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/flightdeck";
+        meta.description = "Launch FlightDeck GUI controller";
+      };
+      flightdeck = {
+        type = "app";
+        program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/flightdeck";
+        meta.description = "Launch FlightDeck GUI controller";
+      };
+    });
+
     homeManagerModules.default = {
       config,
       lib,
@@ -54,34 +66,19 @@
     }:
       with lib; let
         pkg = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        helmCfg = config.programs.helm;
-        flightdeckCfg = config.programs.flightdeck;
-        enabled = helmCfg.enable || flightdeckCfg.enable;
-        activeCfg =
-          if helmCfg.enable
-          then helmCfg
-          else flightdeckCfg;
+        cfg = config.programs.flightdeck;
       in {
-        options.programs.helm = {
-          enable = mkEnableOption "Helm (FlightDeck) - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
-          package = mkOption {
-            type = types.package;
-            default = pkg;
-            description = "The Helm / FlightDeck package to use.";
-          };
-        };
-
         options.programs.flightdeck = {
-          enable = mkEnableOption "Alias for programs.helm";
+          enable = mkEnableOption "FlightDeck - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
           package = mkOption {
             type = types.package;
             default = pkg;
-            description = "The Helm / FlightDeck package to use.";
+            description = "The FlightDeck package to use.";
           };
         };
 
-        config = mkIf enabled {
-          home.packages = [activeCfg.package];
+        config = mkIf cfg.enable {
+          home.packages = [cfg.package];
         };
       };
 

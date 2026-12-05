@@ -74,13 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--unset" "QT_STYLE_OVERRIDE"
   ];
 
-  postFixup = ''
-    ln -sf flightdeck $out/bin/helm
-  '';
 
   meta = with lib; {
-    description = "FlightDeck (Helm) - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
-    homepage = "https://github.com/SpanishSyntax/Helm";
+    description = "FlightDeck - Qt6 GUI controller and management cockpit for Hyprland and Caelestia";
+    homepage = "https://github.com/AstraSuite/FlightDeck";
     license = licenses.gpl3Only;
     platforms = platforms.linux;
     mainProgram = "flightdeck";
